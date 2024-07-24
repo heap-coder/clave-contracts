@@ -9,9 +9,7 @@ import { Wallet } from 'zksync-ethers';
 
 //import { contractNames } from './helpers/fully-qualified-contract-names';
 
-export default async function (
-    hre: HardhatRuntimeEnvironment,
-): Promise<string> {
+export default async function (hre: HardhatRuntimeEnvironment): Promise<void> {
     //eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const privateKey = process.env.PRIVATE_KEY!;
     const wallet = new Wallet(privateKey);
@@ -23,8 +21,8 @@ export default async function (
     const zkStake = await deployer.deploy(
         zkStakeArtifact,
         [
-            '50000000000000000000000', // limit per user
-            '6000000000000000000000000', // total limit
+            '50000000000', // limit per user
+            '6000000000000', // total limit
             '0x493257fd37edb34451f62edf8d2a0c418852ba4c', // stake token
             '0x5a7d6b2f92c77fad6ccabd7ee0624e64907eaf3e', // reward token
             '0x620F54e2BA127a605d559D24495F3C85B387AE5c', // registry address
@@ -54,6 +52,4 @@ export default async function (
     //     const key: AddressKey = 'SYNC_EARN_ROUTER';
     //     updateAddress(releaseType, key, syncEarnAddress);
     // }
-
-    return zkStakeAddress;
 }
