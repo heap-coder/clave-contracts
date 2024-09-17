@@ -71,6 +71,7 @@ describe('Clave Contracts - Validator tests', () => {
 
                 txData = ethTransfer(richAddress, amount);
             });
+
             describe('Valid tx and signature', () => {
                 it('should send a tx', async () => {
                     const tx = await prepareTeeTx(
@@ -93,8 +94,6 @@ describe('Clave Contracts - Validator tests', () => {
             });
 
             describe('Invalid tx and signature', () => {
-                it('should return false for a corrupted tx', async () => {});
-
                 it('should revert sending the tx', async () => {
                     const mockTxData = txData;
                     mockTxData.to = await Wallet.createRandom().getAddress(); // corrupted tx data
@@ -123,8 +122,6 @@ describe('Clave Contracts - Validator tests', () => {
             });
 
             describe('Tx and wrong signature', () => {
-                it('should return false for wrong signature in the tx', async () => {});
-
                 it('should revert sending the tx', async () => {
                     const tx = await prepareMockTx(
                         provider,
